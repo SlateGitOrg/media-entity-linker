@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "media-entity-linker"
+version = "0.1.0"
+description = "Adverse-media screening that links company mentions to a client book or to nobody, with a NIL threshold calibrated to a false-attribution budget."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "media-entity-linker contributors" }]
+keywords = [
+  "natural-language-processing",
+  "entity-linking",
+  "named-entity-recognition",
+  "kyc",
+  "anti-money-laundering",
+  "adverse-media",
+]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6"]
+
+[project.scripts]
+media-entity-linker = "media_entity_linker.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/media_entity_linker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/media_entity_linker/synth_vocab.py" = ["E501"]
